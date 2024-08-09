@@ -1,9 +1,9 @@
 Windows Registry Editor Version 5.00
 
-[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\b0000407]
-"Layout Text"="Deutsch (Neo)"
-"Layout File"="kbdneo2.dll"
-"Layout Id"="00c0"
-"Layout Display Name"="@%SystemRoot%\\system32\\kbdneo2.dll,-1000"
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\bc000407]
+"Layout Text"="Deutsch (QwertzAPL)"
+"Layout File"="kbdapl.dll"
+"Layout Id"="0dc0"
+"Layout Display Name"="@%SystemRoot%\\system32\\kbdapl.dll,-1000"
 "Custom Language Name"="German (Germany)"
-"Custom Language Display Name"="@%SystemRoot%\\system32\\kbdneo2.dll,-1100"
+"Custom Language Display Name"="@%SystemRoot%\\system32\\kbdapl.dll,-1100"
