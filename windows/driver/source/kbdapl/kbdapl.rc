@@ -1,7 +1,7 @@
 #include <windows.h>
 #define VER_USE_OTHER_MAJOR_MINOR_VER
-#define VER_PRODUCTMAJORVERSION    2
-#define VER_PRODUCTMINORVERSION    0
+#define VER_PRODUCTMAJORVERSION    0
+#define VER_PRODUCTMINORVERSION    1
 #define BETA                       1
 
 
@@ -14,9 +14,9 @@
 #define VER_PRODUCTBUILD_QFE        0
 
 #undef VER_COMPANYNAME_STR
-#define VER_COMPANYNAME_STR         "neo-layout.org"
+#define VER_COMPANYNAME_STR         "zivatar.de"
 #undef VER_PRODUCTNAME_STR
-#define VER_PRODUCTNAME_STR         "Neo 2 Tastaturtreiber"
+#define VER_PRODUCTNAME_STR         "QwertzAPL Tastaturtreiber"
 #define VER_LEGALCOPYRIGHT_STR      "https://neo-layout.org/Beitragen/Lizenzfragen/"
 #undef VER_LEGALTRADEMARKS_STR
 #define VER_LEGALTRADEMARKS_STR     \
@@ -25,9 +25,9 @@
 
 #define VER_FILETYPE              VFT_DLL
 #define VER_FILESUBTYPE           VFT2_DRV_KEYBOARD
-#define VER_FILEDESCRIPTION_STR   "Deutsch (Neo 2.0 ergonomisch) Tastaturlayout"
-#define VER_INTERNALNAME_STR      "kbdneo2"
-#define VER_ORIGINALFILENAME_STR  "kbdneo2.dll"
+#define VER_FILEDESCRIPTION_STR   "Deutsch (QwertzAPL) Tastaturlayout"
+#define VER_INTERNALNAME_STR      "kbdapl"
+#define VER_ORIGINALFILENAME_STR  "kbdapl.dll"
 
 #define VER_LANGNEUTRAL
 

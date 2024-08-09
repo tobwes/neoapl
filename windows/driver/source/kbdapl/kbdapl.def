@@ -1,4 +1,4 @@
-LIBRARY KBDNEO2
+LIBRARY KBDAPL
 
 EXPORTS
     KbdLayerDescriptor @1
