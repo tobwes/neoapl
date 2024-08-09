@@ -154,12 +154,12 @@ static ALLOC_SECTION_LDATA VSC_VK aE1VscToVk[] = {
 // Es wird nicht zwischen linken und/oder rechtem Modifier unterschieden
 
 static ALLOC_SECTION_LDATA VK_TO_BIT aVkToBits[] = {
-    { VK_SHIFT   , KBDSHIFT },
-    { VK_CONTROL , KBDCTRL  },
-    { VK_MENU    , KBDALT   },
-    { VK_OEM_8   , KBDKANA  }, //Mod 4
-    { VK_OEM_102 , 16       }, //Mod 3
-    { 0          ,  0       }
+    { VK_SHIFT            , KBDSHIFT },
+    { VK_CONTROL          , KBDCTRL  },
+    { VK_MENU             , KBDALT   },
+    { VK_OEM_NEC_EQUAL    , KBDKANA  }, //KANA
+    { VK_KANJI            , KBDROYA  }, //ROYA        
+    { 0                   ,  0       }
 };
 
 
@@ -176,14 +176,17 @@ static ALLOC_SECTION_LDATA MODIFIERS CharModifiers = {
     //  Modifier NEO 
     //  Ebene 0 - nix
     //  Ebene 1 - Shift
-    //  Ebene 2 - Neu = Mod 3
-    //  Ebene 3 - Kana = Mod 4
-    //  Ebene 4 - Neu+Shift 
-    //  Ebene 5 - Kasa+Neu
+    //  Ebene 2 - Roya
+    //  Ebene 3 - Kana
+    //  Ebene 4 - Kana+Roya
+    //  Ebene 5 - Roya+Shift 
+    //  Ebene 6 - Strg
+    //  Ebene 7 - Strg+Shift
+    //  Ebene 8 - Kana+Shift
     //  
     //  Modification# //  Keys Pressed
     //  ============= // =======================================
-                      // Neu     Kana    Alt     Strg    Shift
+                      // Roya    Kana    Alt     Strg    Shift
         0,            // 0       0       0       0       0
         1,            // 0       0       0       0       1
         6,            // 0       0       0       1       0
@@ -201,14 +204,14 @@ static ALLOC_SECTION_LDATA MODIFIERS CharModifiers = {
         SHFT_INVALID, // 0       1       1       1       0
         SHFT_INVALID, // 0       1       1       1       1
         2,            // 1       0       0       0       0
-        4,            // 1       0       0       0       1
+        5,            // 1       0       0       0       1
         SHFT_INVALID, // 1       0       0       1       0
         SHFT_INVALID, // 1       0       0       1       1
         SHFT_INVALID, // 1       0       1       0       0
         SHFT_INVALID, // 1       0       1       0       1
         SHFT_INVALID, // 1       0       1       1       0
         SHFT_INVALID, // 1       0       1       1       1
-        5,            // 1       1       0       0       0
+        4,            // 1       1       0       0       0
     }      
 };
 
@@ -216,7 +219,7 @@ static ALLOC_SECTION_LDATA MODIFIERS CharModifiers = {
 // wurden für die Tasten 0-9 und Komma die Ebenen 2 und 4 getauscht. Dies gilt nicht für die Tasten
 // VK_ADD, VK_DIVIDE, VK_MULTIPLY and VK_SUBTRACT. Ebenen 5 und 6 fehlen, Num ist nicht belegt.
 static ALLOC_SECTION_LDATA VK_TO_WCHARS4 aVkToWch4[] = {
-//           | CapsLock |         |  SHIFT  |  NEU                |  KANA            |
+//           | CapsLock |         |  SHIFT  |  KANA               |  ROYA            |
 //           |==========|=========|=========|=====================|==================|
 // Originalbelegung 1, 2, 3, 4
 {VK_ADD      ,0         ,'+'      ,'+'      ,plusminus            ,minusorplus       },
@@ -230,7 +233,7 @@ static ALLOC_SECTION_LDATA VK_TO_WCHARS4 aVkToWch4[] = {
 {VK_NUMPAD2  ,0         ,'2'      ,WCH_NONE ,downarrow            ,heart             },
 {VK_NUMPAD3  ,0         ,'3'      ,WCH_NONE ,rightoverleftharpoon ,wordjoiner        },
 {VK_NUMPAD4  ,0         ,'4'      ,WCH_NONE ,leftarrow            ,club              },
-{VK_NUMPAD5  ,0         ,'5'      ,WCH_NONE ,':'                  ,EuroSign          },
+{VK_NUMPAD5  ,0         ,'5'      ,WCH_NONE ,':'                  ,eurosym           },
 {VK_NUMPAD6  ,0         ,'6'      ,WCH_NONE ,rightarrow           ,triangularbullets },
 {VK_NUMPAD7  ,0         ,'7'      ,WCH_NONE ,updownarrow          ,heavycheckmark    },
 {VK_NUMPAD8  ,0         ,'8'      ,WCH_NONE ,uparrow              ,heavyballotx      },
@@ -2149,8 +2152,8 @@ DEADTRANS(	0x003C	,	0x002F	,	backslash	,	0x0000),
 DEADTRANS(	0x003C	,	0x003C	,	guillemotleft	,	0x0000),
 DEADTRANS(	0x003C	,	0x0338	,	0x226E	,	0x0000),
 DEADTRANS(	0x003C	,	0x0338	,	0x226E	,	0x0000),
-DEADTRANS(	0x003D	,	0x0043	,	EuroSign	,	0x0000),
-DEADTRANS(	0x003D	,	0x0045	,	EuroSign	,	0x0000),
+DEADTRANS(	0x003D	,	0x0043	,	eurosym	,	0x0000),
+DEADTRANS(	0x003D	,	0x0045	,	eurosym	,	0x0000),
 DEADTRANS(	0x003D	,	0x004C	,	0x20A4	,	0x0000),
 DEADTRANS(	0x003D	,	0x004E	,	0x20A6	,	0x0000),
 DEADTRANS(	0x003D	,	0x004F	,	0x0150	,	0x0000),
@@ -2197,12 +2200,12 @@ DEADTRANS(	0x0041	,	0x0045	,	0x00C6	,	0x0000),
 DEADTRANS(	0x0041	,	0x0054	,	0x0040	,	0x0000),
 DEADTRANS(	0x0043	,	0x002F	,	cent	,	0x0000),
 DEADTRANS(	0x0043	,	0x002F	,	0x20A1	,	0x0000),
-DEADTRANS(	0x0043	,	0x003D	,	EuroSign	,	0x0000),
+DEADTRANS(	0x0043	,	0x003D	,	eurosym	,	0x0000),
 DEADTRANS(	0x0043	,	0x0045	,	0x20A0	,	0x0000),
 DEADTRANS(	0x0043	,	0x0072	,	0x20A2	,	0x0000),
 DEADTRANS(	0x0043	,	0x007C	,	cent	,	0x0000),
 DEADTRANS(	0x0044	,	0x0048	,	0x00D0	,	0x0000),
-DEADTRANS(	0x0045	,	0x003D	,	EuroSign	,	0x0000),
+DEADTRANS(	0x0045	,	0x003D	,	eurosym	,	0x0000),
 DEADTRANS(	0x0046	,	0x0072	,	0x20A3	,	0x0000),
 DEADTRANS(	0x004C	,	0x002D	,	sterling	,	0x0000),
 DEADTRANS(	0x004C	,	0x003D	,	0x20A4	,	0x0000),
@@ -2565,13 +2568,13 @@ DEADTRANS(	0x006F	,	0x0063	,	0x00A9	,	0x0000),
 DEADTRANS(	0x006F	,	0x0065	,	0x0153	,	0x0000),
 DEADTRANS(	0x006F	,	0x006F	,	degree	,	0x0000),
 DEADTRANS(	0x006F	,	0x0072	,	0x00AE	,	0x0000),
-DEADTRANS(	0x006F	,	0x0073	,	section	,	0x0000),
+DEADTRANS(	0x006F	,	0x0073	,	section_sign	,	0x0000),
 DEADTRANS(	0x006F	,	0x0075	,	0x016F	,	0x0000),
 DEADTRANS(	0x006F	,	0x0077	,	0x1E98	,	0x0000),
 DEADTRANS(	0x006F	,	0x0078	,	currency	,	0x0000),
 DEADTRANS(	0x006F	,	0x0079	,	0x1E99	,	0x0000),
 DEADTRANS(	0x0070	,	0x0021	,	0x00B6	,	0x0000),
-DEADTRANS(	0x0073	,	0x006F	,	section	,	0x0000),
+DEADTRANS(	0x0073	,	0x006F	,	section_sign	,	0x0000),
 DEADTRANS(	0x0073	,	0x0073	,	ssharp	,	0x0000),
 DEADTRANS(	0x0074	,	0x0068	,	0x00FE	,	0x0000),
 DEADTRANS(	0x0076	,	0x006C	,	0x007C	,	0x0000),
