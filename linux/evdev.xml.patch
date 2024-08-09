@@ -1,0 +1,19 @@
+--- evdev-orig.xml	2023-12-01 04:12:54.299454267 +0100
++++ debian-bookworm/evdev.xml	2023-12-01 04:13:29.266975847 +0100
+@@ -3899,10 +3899,16 @@
+           <configItem>
+             <name>neo</name>
+             <description>German (Neo 2)</description>
+           </configItem>
+         </variant>
++	<variant>
++          <configItem>
++            <name>neoapl</name>
++            <description>German (Neo 2 APL)</description>
++          </configItem>
++        </variant>
+         <variant>
+           <configItem>
+             <name>mac</name>
+             <description>German (Macintosh)</description>
+           </configItem>

@@ -1,0 +1,19 @@
+--- base-orig.xml	2023-12-01 04:14:22.614358875 +0100
++++ debian-bookworm/base.xml	2023-12-01 04:15:10.769900069 +0100
+@@ -3901,10 +3901,16 @@
+             <description>German (Neo 2)</description>
+           </configItem>
+         </variant>
+         <variant>
+           <configItem>
++            <name>neoapl</name>
++            <description>German (Neo 2 APL)</description>
++          </configItem>
++        </variant>
++        <variant>
++          <configItem>
+             <name>mac</name>
+             <description>German (Macintosh)</description>
+           </configItem>
+         </variant>
+         <variant>

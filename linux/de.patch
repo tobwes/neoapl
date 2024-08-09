@@ -1,0 +1,215 @@
+--- de-orig	2023-12-01 04:15:45.469617724 +0100
++++ debian-bookworm/de	2023-12-01 04:17:40.132908120 +0100
+@@ -552,20 +552,212 @@
+ 
+     name[Group1]= "German (Neo 2)";
+ 
+     include "shift(both_capslock)"
+     include "level3(caps_switch)"
+     include "level3(bksl_switch)"
+     include "level5(lsgt_switch_lock)"
+     include "level5(ralt_switch_lock)"
+ };
+ 
++// ========
++// New Neo2APL keyboard layout
++// ========
++
++// remember: activate level5 key in gnome-tweak-tool
++
++// German Neo-Layout Version 2 + APL Symbols
++// adopted 2004 by Hanno Behrens <Hanno.Behrens@gmx.de>
++// inspired by Dvorak/de-ergo  http://www.goebel-consult.de/de-ergo/
++//
++// Authors: 
++//      Stephan Hilb <stephan at ehilb dot de>
++//      <lucky at zankt dot net>
++//      Benjamin Kellermann <Benjamin dot Kellermann at gmx dot Germany>
++//      Erik Streb <mail at erikstreb dot de>
++//        and many other contributors
++//
++//      http://www.neo-layout.org
++//
++// $Revision$, $Date$
++
++partial alphanumeric_keys modifier_keys keypad_keys
++xkb_symbols "neoapl_base" {
++
++    // Levels in Neo jargon
++    // --------------------------------------------------------------
++    // Ebene 1: normal
++    // Ebene 2: Shift
++    // Ebene 3: Mod3
++    // Ebene 4: Mod4 (for marking something use Shift + Mod4)
++    // Ebene 5: Shift + Mod3
++    // Ebene 6: Mod3 + Mod4
++    // Compose (not a level): Mod3 + Tab
++    // Feststelltaste (Capslock): Shift + Shift
++    // Mod4-Lock: Mod4 + Mod4
++    // Mod4-Lock: Shift + Mod3 + Tab
++
++    // Legend
++    // ===============
++    // Levels in Xkbmap jargon to be found here in the definitions. 
++    // These are the levels used, and Xorg's translations:
++    // --------------------------------------------------------------
++    // Xorg:       Level1                   Level2                   Level3                   Level4                   Level5                   Level6                   Level7                   Level8                   
++    // Neo:        Ebene1                   Ebene2                   Ebene3                   Ebene5                   Ebene4                   Pseudo-Ebene             Ebene6                   ???                      
++    // Keys (Neo): None                     Shift                    Mod3                     Mod3 + Shift             Mod4                     Mod4 + Shift             Mod3 + Mod4              Mod3 + Mod4 + Shift      
++
++
++    // Alphanumeric-keys
++    // ===============
++    key.type[Group1] = "EIGHT_LEVEL_LEVEL_FIVE_LOCK";
++
++    // Tab as Multi_key (Compose)
++    // --------------------------------------------------------------
++    key  <TAB> { [ Tab,                     ISO_Left_Tab,            Multi_key,               ISO_Level5_Lock,         NoSymbol,                NoSymbol,                NoSymbol,                ISO_Level5_Lock          ] };
++
++
++    // Number row
++    // --------------------------------------------------------------
++    key <TLDE> { [ dead_circumflex,         dead_caron,              U21BB,                   U02DE,                   U22c4,           currency,      dead_belowdot,           NoSymbol                 ] };
++
++    key <AE01> { [ 1,                       degree,                  onesuperior,             onesubscript,            diaeresis,             U2336,                notsign,                 NoSymbol                 ] };
++    key <AE02> { [ 2,                       section,                 twosuperior,             twosubscript,            macron,                U236B,                logicalor,               NoSymbol                 ] };
++    key <AE03> { [ 3,                       U2113,                   threesuperior,           threesubscript,          less,              U2352,                logicaland,              NoSymbol                 ] };
++    key <AE04> { [ 4,                       guillemotright,          U203A,                   femalesymbol,            U2264,                 U234b,                U22A5,                   NoSymbol                 ] };
++    key <AE05> { [ 5,                       guillemotleft,           U2039,                   malesymbol,              equal,                 U233d,                U2221,                   NoSymbol                 ] };
++    key <AE06> { [ 6,                       dollar,                  cent,                    U26A5,                   U2265,                 U2349,                U2225,                   NoSymbol                 ] };
++
++    key <AE07> { [ 7,                       EuroSign,                yen,                     U03F0,                   greater,               U2296,                rightarrow,              NoSymbol                 ] };
++    key <AE08> { [ 8,                       doublelowquotemark,      singlelowquotemark,      U27E8,                   U2260,                 U235f,            U221E,                   NoSymbol                 ] };
++    key <AE09> { [ 9,                       leftdoublequotemark,     leftsinglequotemark,     U27E9,                   U2228,                 U2371,               variation,               NoSymbol                 ] };
++    key <AE10> { [ 0,                       rightdoublequotemark,    rightsinglequotemark,    zerosubscript,           U2227,                 U2372,             emptyset,                NoSymbol                 ] };
++
++    key <AE11> { [ minus,                   emdash,                  NoSymbol,                U2011,                   multiply,              exclam,             hyphen,                  NoSymbol                 ] };
++    key <AE12> { [ dead_grave,              dead_cedilla,            dead_abovering,          dead_dasia,              division,              U2339,                dead_macron,             NoSymbol                 ] };
++
++    // Top row
++    // --------------------------------------------------------------
++    key.type[Group1] = "EIGHT_LEVEL_ALPHABETIC_LEVEL_FIVE_LOCK";
++    key <AD01> { [ x,                       X,                       ellipsis,                Greek_xi,                Question,                U2370,                   Greek_XI,                NoSymbol                 ] };
++    key <AD02> { [ v,                       V,                       underscore,              NoSymbol,                U2375,               BackSpace,               radical,                 NoSymbol                 ] };
++    key <AD03> { [ l,                       L,                       bracketleft,             Greek_lambda,            U220a,                   U2377,                      Greek_LAMBDA,            NoSymbol                 ] };
++    key <AD04> { [ c,                       C,                       bracketright,            Greek_chi,               U2374,                   U233E,                  U2102,                   NoSymbol                 ] };
++    key <AD05> { [ w,                       W,                       asciicircum,             Greek_omega,             asciitilde,              U2368,                    Greek_OMEGA,             NoSymbol                 ] };
++
++    key <AD06> { [ k,                       K,                       exclam,                  Greek_kappa,             U2191,              NoSymbol,                multiply,                NoSymbol                 ] };
++    key <AD07> { [ h,                       H,                       less,                    Greek_psi,               U2193,                    KP_7,                    Greek_PSI,               NoSymbol                 ] };
++    key <AD08> { [ g,                       G,                       greater,                 Greek_gamma,             U2373,                    U2378,                    Greek_GAMMA,             NoSymbol                 ] };
++    key <AD09> { [ f,                       F,                       equal,                   Greek_phi,               U25cb,                    U2365,                    Greek_PHI,               NoSymbol                 ] };
++    key <AD10> { [ q,                       Q,                       ampersand,               U03D5,                   asterisk,                 U2363,                  U211A,                   NoSymbol                 ] };
++
++    key <AD11> { [ ssharp,                  U1E9E,                   U017F,                   Greek_finalsmallsigma,   U2190,                    U235e,                jot,                     NoSymbol                 ] };
++
++    key.type[Group1] = "EIGHT_LEVEL_LEVEL_FIVE_LOCK";
++    key <AD12> { [ dead_acute,              dead_tilde,              dead_stroke,             dead_psili,              U2192,        U236c,                dead_breve,              NoSymbol                 ] };
++
++    // Middle row
++    // --------------------------------------------------------------
++    key.type[Group1] = "EIGHT_LEVEL_ALPHABETIC_LEVEL_FIVE_LOCK";
++    key <AC01> { [ u,                       U,                       backslash,               NoSymbol,                U237a,                   Home,                    includedin,              NoSymbol                 ] };
++    key <AC02> { [ i,                       I,                       slash,                   Greek_iota,              U2308,                   Left,                    integral,                NoSymbol                 ] };
++    key <AC03> { [ a,                       A,                       braceleft,               Greek_alpha,             U230a,                   Down,                    U2200,                   NoSymbol                 ] };
++    key <AC04> { [ e,                       E,                       braceright,              Greek_epsilon,           underscore,              Right,                   U2203,                   NoSymbol                 ] };
++    key <AC05> { [ o,                       O,                       asterisk,                Greek_omicron,           U2207,                   U2362,                     elementof,               NoSymbol                 ] };
++
++    key <AC06> { [ s,                       S,                       question,                Greek_sigma,             U2206,            NoSymbol,                Greek_SIGMA,             NoSymbol                 ] };
++    key <AC07> { [ n,                       N,                       parenleft,               Greek_nu,                U2218,                   U2364,                    U2115,                   NoSymbol                 ] };
++    key <AC08> { [ r,                       R,                       parenright,              Greek_rho,               apostrophe,              U2338,                    U211D,                   NoSymbol                 ] };
++    key <AC09> { [ t,                       T,                       minus,                   Greek_tau,               U2395,                   U2337,                    partialderivative,       NoSymbol                 ] };
++    key <AC10> { [ d,                       D,                       colon,                   Greek_delta,             U234e,            	U2261,                   Greek_DELTA,             NoSymbol                 ] };
++
++    key <AC11> { [ y,                       Y,                       at,                      Greek_upsilon,           U2355,                   U2262,              nabla,                   NoSymbol                 ] };
++
++    // Bottom row
++    // --------------------------------------------------------------
++    key <AB01> { [ udiaeresis,              Udiaeresis,              numbersign,              NoSymbol,                U2282,                   U22a2,                  union,                   NoSymbol                 ] };
++    key <AB02> { [ odiaeresis,              Odiaeresis,              dollar,                  U03F5,                   U2283,                   U22a3,                  intersection,            NoSymbol                 ] };
++    key <AB03> { [ adiaeresis,              Adiaeresis,              bar,                     Greek_eta,               U2229,                  Insert,                  U2135,                   NoSymbol                 ] };
++    key <AB04> { [ p,                       P,                       asciitilde,              Greek_pi,                U222A,                  Return,                  Greek_PI,                NoSymbol                 ] };
++    key <AB05> { [ z,                       Z,                       grave,                   Greek_zeta,              U22a5,                    U236d,                    U2124,                   NoSymbol                 ] };
++
++    key <AB06> { [ b,                       B,                       plus,                    Greek_beta,              U22a4,                   U2361,                U21D0,                   NoSymbol                 ] };
++    key <AB07> { [ m,                       M,                       percent,                 Greek_mu,                bar,                    U2225,                    ifonlyif,                NoSymbol                 ] };
++    key.type[Group1] = "EIGHT_LEVEL_LEVEL_FIVE_LOCK";
++    key <AB08> { [ comma,                   endash,                  quotedbl,                U03F1,                   U235d,                    U236a,                    U21D2,                   NoSymbol                 ] };
++    //key <AB08> { [ comma,                   endash,                  quotedbl,                U03F1,                   U234d,                    U236a,                    U21D2,                   NoSymbol                 ] };
++    key <AB09> { [ period,                  enfilledcircbullet,      apostrophe,              U03D1,                   U2340,                    U2359,                    U21A6,                   NoSymbol                 ] };
++    key.type[Group1] = "EIGHT_LEVEL_ALPHABETIC_LEVEL_FIVE_LOCK";
++    key <AB10> { [ j,                       J,                       semicolon,               Greek_theta,             U233f,               U2360,                Greek_THETA,             NoSymbol                 ] };
++    key.type[Group1] = "EIGHT_LEVEL_LEVEL_FIVE_LOCK";
++
++    // Space key
++    // --------------------------------------------------------------
++    key <SPCE> { [ space,                   space,                   space,                   nobreakspace,            KP_0,                    KP_0,                    U202F,                   NoSymbol                 ] };
++
++
++    // Keypad-keys
++    // ===============
++
++    // The former Numlock key:
++    key <NMLK> { [ Tab,                     ISO_Left_Tab,            equal,                   approxeq,                notequal,                Pointer_EnableKeys,      identical,               NoSymbol                 ] };
++
++    // Topmost row
++    // --------------------------------------------------------------
++    key <KPDV> { [ KP_Divide,               KP_Divide,               division,                U2300,                   U2215,                   NoSymbol,                U2223,                   NoSymbol                 ] };
++    key <KPMU> { [ KP_Multiply,             KP_Multiply,             U22C5,                   U2299,                   multiply,                NoSymbol,                U2297,                   NoSymbol                 ] };
++    key <KPSU> { [ KP_Subtract,             KP_Subtract,             U2212,                   U2296,                   U2216,                   NoSymbol,                U2238,                   NoSymbol                 ] };
++
++    // Top row
++    // --------------------------------------------------------------
++    key  <KP7> { [ KP_7,                    U2714,                   U2195,                   U226A,                   KP_Home,                 KP_Home,                 upstile,                 NoSymbol                 ] };
++    key  <KP8> { [ KP_8,                    U2718,                   uparrow,                 intersection,            KP_Up,                   KP_Up,                   U22C2,                   NoSymbol                 ] };
++    key  <KP9> { [ KP_9,                    dagger,                  U20D7,                   U226B,                   KP_Prior,                KP_Prior,                U2309,                   NoSymbol                 ] };
++    key <KPAD> { [ KP_Add,                  KP_Add,                  plusminus,               U2295,                   U2213,                   NoSymbol,                U2214,                   NoSymbol                 ] };
++
++    // Middle row
++    // --------------------------------------------------------------
++    key  <KP4> { [ KP_4,                    club,                    leftarrow,               includedin,              KP_Left,                 KP_Left,                 U2286,                   NoSymbol                 ] };
++    key  <KP5> { [ KP_5,                    EuroSign,                colon,                   U22B6,                   KP_Begin,                KP_Begin,                U22B7,                   NoSymbol                 ] };
++    key  <KP6> { [ KP_6,                    U2023,                   rightarrow,              includes,                KP_Right,                KP_Right,                U2287,                   NoSymbol                 ] };
++
++    // Bottom row
++    // --------------------------------------------------------------
++    key  <KP1> { [ KP_1,                    diamond,                 U2194,                   lessthanequal,           KP_End,                  KP_End,                  downstile,               NoSymbol                 ] };
++    key  <KP2> { [ KP_2,                    heart,                   downarrow,               union,                   KP_Down,                 KP_Down,                 U22C3,                   NoSymbol                 ] };
++    key  <KP3> { [ KP_3,                    U2660,                   U21CC,                   greaterthanequal,        KP_Next,                 KP_Next,                 U230B,                   NoSymbol                 ] };
++    key <KPEN> { [ KP_Enter,                KP_Enter,                KP_Enter,                KP_Enter,                KP_Enter,                KP_Enter,                KP_Enter,                NoSymbol                 ] };
++    key <KPEQ> { [ KP_Equal,                NoSymbol,                NoSymbol,                NoSymbol,                NoSymbol,                NoSymbol,                NoSymbol,                NoSymbol                 ] };
++
++    // Bottommost row
++    // --------------------------------------------------------------
++    key  <KP0> { [ KP_0,                    U2423,                   percent,                 U2030,                   KP_Insert,               KP_Insert,               U25A1,                   NoSymbol                 ] };
++    key <KPDL> { [ KP_Separator,            period,                  comma,                   minutes,                 KP_Delete,               KP_Delete,               seconds,                 NoSymbol                 ] };
++};
++
++partial alphanumeric_keys modifier_keys keypad_keys
++xkb_symbols "neoapl" {
++
++    include "de(neoapl_base)"
++
++    name[Group1]= "German (Neo 2 APL)";
++
++    include "shift(both_capslock)"
++    include "level3(caps_switch)"
++    include "level3(bksl_switch)"
++    include "level5(lsgt_switch_lock)"
++    include "level5(ralt_switch_lock)"
++};
++
++// =======
++// END OF NEO2Apl Layout
++// =======
++
+ // Copied from macintosh_vndr/de
+ // olh@suse.de   very close to MacOS map
+ 
+ partial alphanumeric_keys
+ xkb_symbols "mac" {
+ 
+     include "de"
+     name[Group1]= "German (Macintosh)";
+ 
+     key <AE01>	{ [         1,     exclam,   exclamdown,           at ]	};
