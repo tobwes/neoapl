@@ -3901,6 +3901,7 @@
             <description>German (Neo 2)</description>
           </configItem>
         </variant>
+        <!-- neoapl variant added locally for neoapl; base file derived from Debian xkb-data / xkeyboard-config. -->
         <variant>
           <configItem>
             <name>neoapl</name>

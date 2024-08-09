@@ -1,5 +1,22 @@
 # Build-Anleitung für kbdneo / kbdbone / kbdqwertz
 
+## Vorwort zur Lizenz
+
+Diese Datei und der gesamte Quellcode des APL-Keyboardtreibers in `windows/driver` basiert auf dem Quellcode des neo-layout.org-Projekts `windows/kbdneo2`.
+
+Ursprung:
+* Repository: https://git.neo-layout.org/neo/neo-layout/src/branch/master
+* Importierte Upstream-Revision: `59e79d8d`
+
+Lokale Bearbeitung dieses abgeleiteten Treibers:
+* Bearbeitet am: `2026-07-17`
+* Bearbeitet von: `Tobias Wessels (wessels.tobias@arcor.de)`
+
+Die Lizenz des Projekts liegt in [LICENSE](/home/tobias/workspace/neoapl-gpl/LICENSE:1). Herkunfts- und Änderungshinweise sind zusätzlich in den abgeleiteten Quell- und Build-Dateien vermerkt.
+
+
+## Einleitung
+
 Für die weitergehende Entwicklung und Kompilierung der Treiberlayout-DLLs unter Windows 10 wurde eine Solution in Visual Studio 2019 erstellt, die die verschiedenen Varianten (Neo, Bone, Qwertz) zusammenfasst. Die Treiber-DLLs können somit auf zwei Arten gebaut werden:
 1. Über Visual Studio
 2. Über ein manuelles Buildskript

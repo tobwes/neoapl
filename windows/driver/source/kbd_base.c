@@ -1,3 +1,12 @@
+/*
+ * Derived from neo-layout.org / windows/kbdneo2/source/kbd_base.c.
+ * Original filename: kbd_base.c
+ * Upstream repository: https://git.neo-layout.org/neo/neo-layout/src/branch/master
+ * Imported from upstream commit: 59e79d8d
+ * Modified for neoapl on 2026-07-17 by Tobias Wessels (wessels.tobias@arcor.de).
+ * License: GPL-3.0-or-later, see LICENSE in the repository root.
+ */
+
 /****************************************************************************\
 * Base module for all Neo-based keyboard layouts
 \****************************************************************************/

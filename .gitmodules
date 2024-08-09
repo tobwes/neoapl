@@ -1,0 +1,3 @@
+[submodule "windows/neo-layout"]
+	path = windows/neo-layout
+	url = https://git.neo-layout.org/neo/neo-layout.git

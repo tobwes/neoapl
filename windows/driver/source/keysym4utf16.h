@@ -17,7 +17,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  */
 
-/* Original file keysym4utf16.h from neo-layout.org / kbdneo2 discarded. */
+/* Derived from neo-layout.org / windows/kbdneo2/source/keysym4utf16.h. */
+/* Original filename: keysym4utf16.h */
+/* The upstream contents were heavily modified for neoapl. */
 
 #include"keysym4utf16_apl.h"
 

@@ -1,3 +1,12 @@
+/*
+ * Derived from neo-layout.org / windows/kbdneo2/source/kbdneo2/kbdneo2.c.
+ * Original filename: kbdneo2.c
+ * Upstream repository: https://git.neo-layout.org/neo/neo-layout/src/branch/master
+ * Imported from upstream commit: 59e79d8d
+ * Modified for neoapl on 2026-07-17 by Tobias Wessels (wessels.tobias@arcor.de).
+ * License: GPL-3.0-or-later, see LICENSE in the repository root.
+ */
+
 /****************************************************************************\
  * Module Name: KBDAPL.C
  * Native APL keyboard layout

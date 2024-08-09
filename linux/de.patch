@@ -15,6 +15,12 @@
 +// New Neo2APL keyboard layout
 +// ========
 +
++// This section is added to xkeyboard-config's symbols/de.
++// The surrounding file originates from Debian xkb-data and uses the
++// permissive X11/MIT-style licensing documented by that package.
++// The Neo2APL section below is derived from Neo layout material and
++// preserves the original Neo contributor attribution block.
++
 +// remember: activate level5 key in gnome-tweak-tool
 +
 +// German Neo-Layout Version 2 + APL Symbols
