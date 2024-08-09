@@ -1,9 +1,0 @@
-Windows Registry Editor Version 5.00
-
-[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\b0050407]
-"Layout Text"="Deutsch (KOY)"
-"Layout File"="kbdkoy.dll"
-"Layout Id"="00c5"
-"Layout Display Name"="@%SystemRoot%\\system32\\kbdkoy.dll,-1000"
-"Custom Language Name"="German (Germany)"
-"Custom Language Display Name"="@%SystemRoot%\\system32\\kbdkoy.dll,-1100"

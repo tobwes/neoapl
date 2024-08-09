@@ -1,9 +1,0 @@
-Windows Registry Editor Version 5.00
-
-[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\b0040407]
-"Layout Text"="Deutsch (NeoQwerty)"
-"Layout File"="kbdgr3.dll"
-"Layout Id"="00c4"
-"Layout Display Name"="@%SystemRoot%\\system32\\kbdgr3.dll,-1000"
-"Custom Language Name"="German (Germany)"
-"Custom Language Display Name"="@%SystemRoot%\\system32\\kbdgr3.dll,-1100"

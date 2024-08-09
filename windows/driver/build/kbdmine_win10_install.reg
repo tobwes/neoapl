@@ -1,9 +1,0 @@
-Windows Registry Editor Version 5.00
-
-[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\b0030407]
-"Layout Text"="Deutsch (Mine)"
-"Layout File"="kbdmine.dll"
-"Layout Id"="00c3"
-"Layout Display Name"="@%SystemRoot%\\system32\\kbdmine.dll,-1000"
-"Custom Language Name"="German (Germany)"
-"Custom Language Display Name"="@%SystemRoot%\\system32\\kbdmine.dll,-1100"
