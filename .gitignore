@@ -1,6 +1,7 @@
 x86
 x86-wow64
 x64
+*.zip
 releases
 tokens
 
