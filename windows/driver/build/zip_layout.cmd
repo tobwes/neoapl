@@ -17,7 +17,7 @@ IF NOT EXIST ..\source\kbd%1 (
     exit /b
 )
 
-REM Falls notwendig, vollständigen Pfad zur (7z) Executable angeben
+REM Falls notwendig, vollstaendigen Pfad zur (7z) Executable angeben
 SET zipcmd=7z
 REM Switches: Ziparchiv, normale Kompression, rekursiv
 SET zipswitches=a -tzip -mx5 -r
