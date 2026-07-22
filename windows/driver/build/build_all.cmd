@@ -53,4 +53,18 @@ copy /Y "x64\kbdapl.pdb" "..\..\build\x64\" >nul
 if errorlevel 1 exit /b 1
 cd ..
 
+cd kbdneoapl
+IF NOT EXIST x64 mkdir x64
+call ..\..\build\build_variant_x64.cmd neoapl
+if errorlevel 1 exit /b 1
+copy /Y "x64\kbdneoapl.dll" "..\..\build\x64\" >nul
+if errorlevel 1 exit /b 1
+copy /Y "x64\kbdneoapl.lib" "..\..\build\x64\" >nul
+if errorlevel 1 exit /b 1
+copy /Y "x64\kbdneoapl.exp" "..\..\build\x64\" >nul
+if errorlevel 1 exit /b 1
+copy /Y "x64\kbdneoapl.pdb" "..\..\build\x64\" >nul
+if errorlevel 1 exit /b 1
+cd ..
+
 popd

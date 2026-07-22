@@ -17,7 +17,25 @@ IF NOT EXIST ..\source\kbd%1 (
     exit /b
 )
 
-set buildtools=2022
+set "vswhere=C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
+set "buildtools_dir="
+
+if exist "%vswhere%" (
+    for /f "usebackq delims=" %%I in (`"%vswhere%" -latest -products Microsoft.VisualStudio.Product.BuildTools -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "buildtools_dir=%%I"
+)
+
+if not defined buildtools_dir (
+    for /f "delims=" %%I in ('dir /b /ad /o-n "C:\Program Files (x86)\Microsoft Visual Studio\*\BuildTools" 2^>nul') do (
+        set "buildtools_dir=C:\Program Files (x86)\Microsoft Visual Studio\%%I\BuildTools"
+        goto :buildtools_found
+    )
+)
+
+:buildtools_found
+if not defined buildtools_dir (
+    echo Konnte keine Visual Studio Build Tools Installation finden.
+    exit /b 1
+)
 
 pushd ..\source\kbd%1
 
@@ -25,13 +43,13 @@ IF NOT EXIST x64 mkdir x64
 IF NOT EXIST x86 mkdir x86
 IF NOT EXIST x86-wow64 mkdir x86-wow64
 
-pushd "C:\Program Files (x86)\Microsoft Visual Studio\%buildtools%\BuildTools\"
-call "C:\Program Files (x86)\Microsoft Visual Studio\%buildtools%\BuildTools\VC\Auxiliary\Build\vcvarsx86_amd64.bat"
+pushd "%buildtools_dir%"
+call "%buildtools_dir%\VC\Auxiliary\Build\vcvarsx86_amd64.bat"
 popd
 call ..\..\build\build_variant_x64.cmd %1
 
-pushd "C:\Program Files (x86)\Microsoft Visual Studio\%buildtools%\BuildTools\"
-call "C:\Program Files (x86)\Microsoft Visual Studio\%buildtools%\BuildTools\VC\Auxiliary\Build\vcvars32.bat"
+pushd "%buildtools_dir%"
+call "%buildtools_dir%\VC\Auxiliary\Build\vcvars32.bat"
 popd
 call ..\..\build\build_variant_x86.cmd %1
 call ..\..\build\build_variant_x86_wow64.cmd %1

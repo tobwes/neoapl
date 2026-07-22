@@ -1,0 +1,44 @@
+/*
+ * Derived from neo-layout.org / windows/kbdneo2/source/kbdneo2/kbdneo2.rc.
+ * Original filename: kbdneo2.rc
+ * Upstream repository: https://git.neo-layout.org/neo/neo-layout/src/branch/master
+ * Imported from upstream commit: 59e79d8d
+ * Modified for neoapl on 2026-07-17 by Tobias Wessels (wessels.tobias@arcor.de).
+ * License: GPL-3.0-or-later, see LICENSE in the repository root.
+ */
+
+#include <windows.h>
+#define VER_USE_OTHER_MAJOR_MINOR_VER
+#define VER_PRODUCTMAJORVERSION    0
+#define VER_PRODUCTMINORVERSION    1
+#define BETA                       1
+
+
+#include <ntverp.h>
+
+#undef VER_PRODUCTBUILD
+#define VER_PRODUCTBUILD            2380
+
+#undef VER_PRODUCTBUILD_QFE
+#define VER_PRODUCTBUILD_QFE        0
+
+#undef VER_COMPANYNAME_STR
+#define VER_COMPANYNAME_STR         "zivatar.de"
+#undef VER_PRODUCTNAME_STR
+#define VER_PRODUCTNAME_STR         "NeoAPL Tastaturtreiber"
+#define VER_LEGALCOPYRIGHT_STR      "https://neo-layout.org/Beitragen/Lizenzfragen/"
+#undef VER_LEGALTRADEMARKS_STR
+#define VER_LEGALTRADEMARKS_STR     \
+"wiki.neo-layout.org/wiki/Lizenzfragen"
+
+
+#define VER_FILETYPE              VFT_DLL
+#define VER_FILESUBTYPE           VFT2_DRV_KEYBOARD
+#define VER_FILEDESCRIPTION_STR   "Deutsch (NeoAPL) Tastaturlayout"
+#define VER_INTERNALNAME_STR      "kbdneoapl"
+#define VER_ORIGINALFILENAME_STR  "kbdneoapl.dll"
+
+#define VER_LANGNEUTRAL
+
+
+#include "common.ver"
