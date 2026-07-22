@@ -1,3 +1,5 @@
+Windows Registry Editor Version 5.00
+
 ; Derived from neo-layout.org / windows/kbdneo2/build/kbdneo_win10_uninstall.reg
 ; Original filename: kbdneo_win10_uninstall.reg
 ; Upstream repository: https://git.neo-layout.org/neo/neo-layout/src/branch/master
@@ -5,7 +7,6 @@
 ; Modified for neoapl on 2026-07-17 by Tobias Wessels (wessels.tobias@arcor.de).
 ; License: GPL-3.0-or-later, see LICENSE in the repository root.
 
-Windows Registry Editor Version 5.00
 
 [-HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\bc000407]
 
