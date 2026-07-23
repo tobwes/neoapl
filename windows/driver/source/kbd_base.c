@@ -45,8 +45,23 @@
 * 
 \************************************************************************************************************** */
 
-// KANA = T3A
-// ROYA = X38
+// Default modifier virtual keys matching the upstream Neo2 Windows driver.
+// Individual layouts can override these before including this file.
+#ifndef MOD4_VK
+#define MOD4_VK VK_OEM_8
+#endif
+
+#ifndef MOD3_VK
+#define MOD3_VK VK_OEM_102
+#endif
+
+#ifndef KBDMOD_4
+#define KBDMOD_4 KBDKANA
+#endif
+
+#ifndef KBDMOD_3
+#define KBDMOD_3 16
+#endif
 
 static ALLOC_SECTION_LDATA USHORT ausVK[] = {
     T00, T01, T02, T03, T04, T05, T06, T07,
@@ -168,8 +183,8 @@ static ALLOC_SECTION_LDATA VK_TO_BIT aVkToBits[] = {
     { VK_SHIFT            , KBDSHIFT },
     { VK_CONTROL          , KBDCTRL  },
     { VK_MENU             , KBDALT   },
-    { VK_OEM_NEC_EQUAL    , KBDKANA  }, //KANA
-    { VK_KANJI            , KBDROYA  }, //ROYA        
+    { MOD4_VK             , KBDMOD_4 }, // Mod 4
+    { MOD3_VK             , KBDMOD_3 }, // Mod 3
     { 0                   ,  0       }
 };
 
@@ -184,20 +199,22 @@ static ALLOC_SECTION_LDATA MODIFIERS CharModifiers = {
     &aVkToBits[0],
     24, // Maximaler Wert, den die Modifier-Bitmaske annehmen kann
     {
-    //  Modifier NEO 
+    //  Modifier NEO
     //  Ebene 0 - nix
     //  Ebene 1 - Shift
-    //  Ebene 2 - Roya
-    //  Ebene 3 - Kana
-    //  Ebene 4 - Kana+Roya
-    //  Ebene 5 - Roya+Shift 
+    //  Ebene 2 - MOD_3
+    //  Ebene 3 - MOD_4
+    //  Ebene 4 - MOD_4+MOD_3
+    //  Ebene 5 - MOD_3+Shift
     //  Ebene 6 - Strg
     //  Ebene 7 - Strg+Shift
-    //  Ebene 8 - Kana+Shift
+    //  Ebene 8 - MOD_4+Shift
     //  
+    //  Ordered by modifier-bit combination, because this array is indexed by the
+    //  current bitmask value. It is intentionally not sorted by Modification#.
     //  Modification# //  Keys Pressed
     //  ============= // =======================================
-                      // Roya    Kana    Alt     Strg    Shift
+                      // MOD_3   MOD_4   Alt     Strg    Shift
         0,            // 0       0       0       0       0
         1,            // 0       0       0       0       1
         6,            // 0       0       0       1       0
