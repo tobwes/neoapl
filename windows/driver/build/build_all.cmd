@@ -10,61 +10,26 @@ REM License: GPL-3.0-or-later, see LICENSE in the repository root
 echo Baue alle Layouts (NeoAPL, QwertzAPL) ...
 echo.
 
-pushd ..\source
+call build_layout apl
+if errorlevel 1 exit /b 1
+call build_layout neoapl
+if errorlevel 1 exit /b 1
 
-REM Zuerst die x64-Varianten bauen
-
-set "vswhere=C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe"
-set "buildtools_dir="
-
-if exist "%vswhere%" (
-    for /f "usebackq delims=" %%I in (`"%vswhere%" -latest -products Microsoft.VisualStudio.Product.BuildTools -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set "buildtools_dir=%%I"
-)
-
-if not defined buildtools_dir (
-    for /f "delims=" %%I in ('dir /b /ad /o-n "C:\Program Files (x86)\Microsoft Visual Studio\*\BuildTools" 2^>nul') do (
-        set "buildtools_dir=C:\Program Files (x86)\Microsoft Visual Studio\%%I\BuildTools"
-        goto :buildtools_found
-    )
-)
-
-:buildtools_found
-if not defined buildtools_dir (
-    echo Konnte keine Visual Studio Build Tools Installation finden.
-    exit /b 1
-)
-
-pushd "%buildtools_dir%"
-call "%buildtools_dir%\VC\Auxiliary\Build\vcvarsx86_amd64.bat"
-popd
-
-cd kbdapl
 IF NOT EXIST x64 mkdir x64
-call ..\..\build\build_variant_x64.cmd apl
+copy /Y "..\source\kbdapl\x64\kbdapl.dll" "x64\" >nul
 if errorlevel 1 exit /b 1
-IF NOT EXIST ..\..\build\x64 mkdir ..\..\build\x64
-copy /Y "x64\kbdapl.dll" "..\..\build\x64\" >nul
+copy /Y "..\source\kbdapl\x64\kbdapl.lib" "x64\" >nul
 if errorlevel 1 exit /b 1
-copy /Y "x64\kbdapl.lib" "..\..\build\x64\" >nul
+copy /Y "..\source\kbdapl\x64\kbdapl.exp" "x64\" >nul
 if errorlevel 1 exit /b 1
-copy /Y "x64\kbdapl.exp" "..\..\build\x64\" >nul
+copy /Y "..\source\kbdapl\x64\kbdapl.pdb" "x64\" >nul
 if errorlevel 1 exit /b 1
-copy /Y "x64\kbdapl.pdb" "..\..\build\x64\" >nul
-if errorlevel 1 exit /b 1
-cd ..
 
-cd kbdneoapl
-IF NOT EXIST x64 mkdir x64
-call ..\..\build\build_variant_x64.cmd neoapl
+copy /Y "..\source\kbdneoapl\x64\kbdneoapl.dll" "x64\" >nul
 if errorlevel 1 exit /b 1
-copy /Y "x64\kbdneoapl.dll" "..\..\build\x64\" >nul
+copy /Y "..\source\kbdneoapl\x64\kbdneoapl.lib" "x64\" >nul
 if errorlevel 1 exit /b 1
-copy /Y "x64\kbdneoapl.lib" "..\..\build\x64\" >nul
+copy /Y "..\source\kbdneoapl\x64\kbdneoapl.exp" "x64\" >nul
 if errorlevel 1 exit /b 1
-copy /Y "x64\kbdneoapl.exp" "..\..\build\x64\" >nul
+copy /Y "..\source\kbdneoapl\x64\kbdneoapl.pdb" "x64\" >nul
 if errorlevel 1 exit /b 1
-copy /Y "x64\kbdneoapl.pdb" "..\..\build\x64\" >nul
-if errorlevel 1 exit /b 1
-cd ..
-
-popd
