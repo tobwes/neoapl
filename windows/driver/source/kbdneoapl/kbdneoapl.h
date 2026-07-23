@@ -86,7 +86,7 @@
 #undef F12
 #define F12 VK_F12
 #undef T29
-#define T29 VK_OEM_5
+#define T29 VK_OEM_1
 #undef T02
 #define T02 '1'
 #undef T03
@@ -108,61 +108,61 @@
 #undef T0B
 #define T0B '0'
 #undef T0C
-#define T0C VK_OEM_4
+#define T0C VK_OEM_MINUS
 #undef T0D
-#define T0D VK_OEM_6
+#define T0D VK_OEM_2
 #undef T0E
 #define T0E VK_BACK
 #undef T0F
 #define T0F VK_TAB
 #undef T10
-#define T10 'Q'
+#define T10 'X'
 #undef T11
-#define T11 'W'
+#define T11 'V'
 #undef T12
-#define T12 'E'
+#define T12 'L'
 #undef T13
-#define T13 'R'
+#define T13 'C'
 #undef T14
-#define T14 'T'
+#define T14 'W'
 #undef T15
-#define T15 'Z'
+#define T15 'K'
 #undef T16
-#define T16 'U'
+#define T16 'H'
 #undef T17
-#define T17 'I'
+#define T17 'G'
 #undef T18
-#define T18 'O'
+#define T18 'F'
 #undef T19
-#define T19 'P'
+#define T19 'Q'
 #undef T1A
-#define T1A VK_OEM_1
+#define T1A VK_OEM_3
 #undef T1B
-#define T1B VK_OEM_PLUS
+#define T1B VK_OEM_4
 #undef T3A
 #define T3A VK_CAPITAL
 #undef T1E
-#define T1E 'A'
+#define T1E 'U'
 #undef T1F
-#define T1F 'S'
+#define T1F 'I'
 #undef T20
-#define T20 'D'
+#define T20 'A'
 #undef T21
-#define T21 'F'
+#define T21 'E'
 #undef T22
-#define T22 'G'
+#define T22 'O'
 #undef T23
-#define T23 'H'
+#define T23 'S'
 #undef T24
-#define T24 'J'
+#define T24 'N'
 #undef T25
-#define T25 'K'
+#define T25 'R'
 #undef T26
-#define T26 'L'
+#define T26 'T'
 #undef T27
-#define T27 VK_OEM_3
+#define T27 'D'
 #undef T28
-#define T28 VK_OEM_7
+#define T28 'Y'
 #undef T2B
 #define T2B VK_OEM_102
 #undef T2A
@@ -170,17 +170,17 @@
 #undef T56
 #define T56 VK_OEM_8
 #undef T2C
-#define T2C 'Y'
+#define T2C VK_OEM_5
 #undef T2D
-#define T2D 'X'
+#define T2D VK_OEM_6
 #undef T2E
-#define T2E 'C'
+#define T2E VK_OEM_7
 #undef T2F
-#define T2F 'V'
+#define T2F 'P'
 #undef T30
-#define T30 'B'
+#define T30 'Z'
 #undef T31
-#define T31 'N'
+#define T31 'B'
 #undef T32
 #define T32 'M'
 #undef T33
@@ -188,7 +188,7 @@
 #undef T34
 #define T34 VK_OEM_PERIOD
 #undef T35
-#define T35 VK_OEM_MINUS
+#define T35 'J'
 #undef T36
 #define T36 VK_RSHIFT
 

@@ -41,7 +41,7 @@ static ALLOC_SECTION_LDATA VK_TO_WCHARS8 aVkToWch[] = {
   // | VK        | CapsLock           |unmodified | SHIFT                 | ROYA               | KANA              | KANA+ROYA         | ROYA+Shift        | Ctrl         | Ctrl + Shift |
   // |===========|====================|===========|=======================|====================|===================|===================|===================|==============|==============|
   // Zeile 1
-  {VK_OEM_5      ,KANALOK             ,WCH_DEAD   ,degree                 ,WCH_NONE            ,apl_diamond        ,apl_diamondbox     ,WCH_NONE           ,WCH_NONE      ,WCH_NONE      },
+  {VK_OEM_1      ,KANALOK             ,WCH_DEAD   ,degree                 ,WCH_NONE            ,apl_diamond        ,apl_diamondbox     ,WCH_NONE           ,WCH_NONE      ,WCH_NONE      },
   {0xff          ,0                   ,circumflex ,WCH_NONE               ,WCH_NONE            ,WCH_NONE           ,WCH_NONE           ,WCH_NONE           ,WCH_NONE      ,WCH_NONE      },
   {'1'           ,KANALOK             ,'1'        ,exclamationmark        ,WCH_NONE            ,apl_each           ,apl_extra          ,notsign            ,WCH_NONE      ,WCH_NONE      },
   {'2'           ,KANALOK             ,'2'        ,double_quotes          ,twosuperior         ,apl_minus          ,apl_nablatilde     ,logicalor          ,WCH_NONE      ,0x0000        },
@@ -53,50 +53,50 @@ static ALLOC_SECTION_LDATA VK_TO_WCHARS8 aVkToWch[] = {
   {'8'           ,KANALOK             ,'8'        ,left_parenthesis       ,singlelowquotemark  ,apl_notequal       ,apl_circstar       ,infinity           ,WCH_NONE      ,WCH_NONE      },
   {'9'           ,KANALOK             ,'9'        ,right_parenthesis      ,leftsinglequotemark ,apl_or             ,apl_ortilde        ,variation          ,WCH_NONE      ,WCH_NONE      },
   {'0'           ,KANALOK             ,'0'        ,equals                 ,rightsinglequotemark,apl_and            ,apl_andtilde       ,emptyset           ,WCH_NONE      ,WCH_NONE      },
-  {VK_OEM_4      ,KANALOK             ,ssharp     ,questionmark           ,WCH_NONE            ,apl_times          ,apl_exclam         ,jot                ,_escape        ,WCH_NONE      },
-  {VK_OEM_6      ,0                   ,WCH_DEAD   ,WCH_DEAD               ,WCH_NONE            ,apl_divide         ,apl_matdivide      ,WCH_DEAD           ,WCH_NONE      ,WCH_NONE      },
+  {VK_OEM_MINUS  ,KANALOK             ,ssharp     ,questionmark           ,WCH_NONE            ,apl_times          ,apl_exclam         ,jot                ,_escape        ,WCH_NONE      },
+  {VK_OEM_2      ,0                   ,WCH_DEAD   ,WCH_DEAD               ,WCH_NONE            ,apl_divide         ,apl_matdivide      ,WCH_DEAD           ,WCH_NONE      ,WCH_NONE      },
   {0xff          ,0                   ,acute      ,grave                  ,WCH_NONE            ,WCH_NONE           ,rhotichook         ,'.'                ,WCH_NONE      ,WCH_NONE      },
 
   // Zeile 2
-  {'Q'           ,CAPLOK | KANALOK   ,'x'        ,'X'                     ,eurosym             ,apl_question       ,WCH_NONE          ,doublestruck_q      ,WCH_NONE      ,WCH_NONE      },
-  {'W'           ,CAPLOK | KANALOK   ,'v'        ,'V'                     ,underscore          ,apl_omega          ,WCH_NONE          ,Greek_OMEGA        ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Seite runter sein (AHK?)
-  {'E'           ,CAPLOK | KANALOK   ,'l'        ,'L'                     ,leftsquarebracket   ,apl_element_of     ,apl_elementscore  ,thereexists         ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pfeil rechts sein (AHK?)
-  {'R'           ,CAPLOK | KANALOK   ,'c'        ,'C'                     ,rightsquarebracket  ,apl_rho            ,WCH_NONE          ,doublestruck_r      ,WCH_NONE      ,WCH_NONE      },
-  {'T'           ,CAPLOK | KANALOK   ,'w'        ,'W'                     ,circumflex          ,apl_tilde          ,apl_tildeeach     ,partialderivative   ,WCH_NONE      ,WCH_NONE      },
-  {'Z'           ,CAPLOK | KANALOK   ,'k'        ,'K'                     ,exclamationmark     ,apl_arrow_up       ,WCH_NONE          ,doublestruck_z      ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Undo sein (AHK?)
-  {'U'           ,CAPLOK | KANALOK   ,'h'        ,'H'                     ,less                ,apl_arrow_down     ,WCH_NONE          ,includedin          ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pos 1 sein (AHK?)
-  {'I'           ,CAPLOK | KANALOK   ,'g'        ,'G'                     ,greater             ,apl_iota           ,apl_iotascore     ,integral            ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pfeil links sein (AHK?)
-  {'O'           ,CAPLOK | KANALOK   ,'f'        ,'F'                     ,equals              ,apl_circle         ,apl_circleeach    ,elementof           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Ende sein (AHK?)
-  {'P'           ,CAPLOK | KANALOK   ,'q'        ,'Q'                     ,ampersand           ,apl_ast            ,apl_stareach      ,Greek_PI            ,WCH_NONE      ,WCH_NONE      }, //Kana: '\r' vom AHK bernommen
-  {VK_OEM_1      ,CAPLOK | KANALOK   ,ssharp     ,0x1E9E                  ,slong               ,apl_arrow_left     ,apl_quadapo       ,union                ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Esc sein (AHK?)
-  {VK_OEM_PLUS   ,CAPLOK | KANALOK   ,plus       ,asterisk                ,slong               ,apl_arrow_right    ,apl_zilde         ,union                ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Esc sein (AHK?)
+  {'X'           ,CAPLOK | KANALOK   ,'x'        ,'X'                     ,eurosym             ,apl_question       ,WCH_NONE          ,doublestruck_q      ,WCH_NONE      ,WCH_NONE      },
+  {'V'           ,CAPLOK | KANALOK   ,'v'        ,'V'                     ,underscore          ,apl_omega          ,WCH_NONE          ,Greek_OMEGA        ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Seite runter sein (AHK?)
+  {'L'           ,CAPLOK | KANALOK   ,'l'        ,'L'                     ,leftsquarebracket   ,apl_element_of     ,apl_elementscore  ,thereexists         ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pfeil rechts sein (AHK?)
+  {'C'           ,CAPLOK | KANALOK   ,'c'        ,'C'                     ,rightsquarebracket  ,apl_rho            ,WCH_NONE          ,doublestruck_r      ,WCH_NONE      ,WCH_NONE      },
+  {'W'           ,CAPLOK | KANALOK   ,'w'        ,'W'                     ,circumflex          ,apl_tilde          ,apl_tildeeach     ,partialderivative   ,WCH_NONE      ,WCH_NONE      },
+  {'K'           ,CAPLOK | KANALOK   ,'k'        ,'K'                     ,exclamationmark     ,apl_arrow_up       ,WCH_NONE          ,doublestruck_z      ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Undo sein (AHK?)
+  {'H'           ,CAPLOK | KANALOK   ,'h'        ,'H'                     ,less                ,apl_arrow_down     ,WCH_NONE          ,includedin          ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pos 1 sein (AHK?)
+  {'G'           ,CAPLOK | KANALOK   ,'g'        ,'G'                     ,greater             ,apl_iota           ,apl_iotascore     ,integral            ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pfeil links sein (AHK?)
+  {'F'           ,CAPLOK | KANALOK   ,'f'        ,'F'                     ,equals              ,apl_circle         ,apl_circleeach    ,elementof           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Ende sein (AHK?)
+  {'Q'           ,CAPLOK | KANALOK   ,'q'        ,'Q'                     ,ampersand           ,apl_ast            ,apl_stareach      ,Greek_PI            ,WCH_NONE      ,WCH_NONE      }, //Kana: '\r' vom AHK bernommen
+  {VK_OEM_3      ,CAPLOK | KANALOK   ,ssharp     ,0x1E9E                  ,slong               ,apl_arrow_left     ,apl_quadapo       ,union                ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Esc sein (AHK?)
+  {VK_OEM_4      ,CAPLOK | KANALOK   ,plus       ,asterisk                ,slong               ,apl_arrow_right    ,apl_zilde         ,union                ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Esc sein (AHK?)
 
   // Zeile 3
-  {'A'           ,CAPLOK | KANALOK   ,'u'        ,'U'                     ,backslash           ,apl_alpha          ,WCH_NONE          ,forall              ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pfeil runter sein (AHK?)
-  {'S'           ,CAPLOK | KANALOK   ,'i'        ,'I'                     ,forwardslash        ,apl_max            ,WCH_NONE          ,Greek_SIGMA         ,WCH_NONE      ,WCH_NONE      },
-  {'D'           ,CAPLOK | KANALOK   ,'a'        ,'A'                     ,left_curly_bracket  ,apl_min            ,WCH_NONE          ,Greek_DELTA         ,WCH_NONE      ,WCH_NONE      },
-  {'F'           ,CAPLOK | KANALOK   ,'e'        ,'E'                     ,right_curly_bracket ,apl_underscore     ,WCH_NONE          ,Greek_PHI           ,WCH_NONE      ,WCH_NONE      },
-  {'G'           ,CAPLOK | KANALOK   ,'o'        ,'O'                     ,asterisk            ,apl_nabla          ,WCH_NONE          ,Greek_GAMMA         ,WCH_NONE      ,WCH_NONE      },
-  {'H'           ,CAPLOK | KANALOK   ,'s'        ,'S'                     ,questionmark        ,apl_delta          ,WCH_NONE          ,Greek_PSI           ,WCH_NONE      ,WCH_NONE      },
-  {'J'           ,CAPLOK | KANALOK   ,'n'        ,'N'                     ,left_parenthesis    ,apl_circ_small     ,apl_oeach         ,Greek_THETA        ,WCH_NONE      ,infoseparator1},
-  {'K'           ,CAPLOK | KANALOK   ,'r'        ,'R'                     ,right_parenthesis   ,apl_apo            ,WCH_NONE          ,multiply           ,WCH_NONE      ,WCH_NONE      },
-  {'L'           ,CAPLOK | KANALOK   ,'t'        ,'T'                     ,minus               ,apl_quad           ,apl_thinquad      ,Greek_LAMDA        ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pfeil hoch sein (AHK?)
-  {VK_OEM_3      ,CAPLOK | KANALOK   ,'d'        ,'D'                     ,colon               ,apl_exec           ,apl_match         ,intersection        ,WCH_NONE      ,WCH_NONE      }, //Kana: '\t' vom AHK bernommen
-  {VK_OEM_7      ,CAPLOK | KANALOK   ,'y'        ,'Y'                     ,at                  ,apl_format         ,apl_notmatch      ,alefsymbol           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Einfgen sein (AHK?)
+  {'U'           ,CAPLOK | KANALOK   ,'u'        ,'U'                     ,backslash           ,apl_alpha          ,WCH_NONE          ,forall              ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pfeil runter sein (AHK?)
+  {'I'           ,CAPLOK | KANALOK   ,'i'        ,'I'                     ,forwardslash        ,apl_max            ,WCH_NONE          ,Greek_SIGMA         ,WCH_NONE      ,WCH_NONE      },
+  {'A'           ,CAPLOK | KANALOK   ,'a'        ,'A'                     ,left_curly_bracket  ,apl_min            ,WCH_NONE          ,Greek_DELTA         ,WCH_NONE      ,WCH_NONE      },
+  {'E'           ,CAPLOK | KANALOK   ,'e'        ,'E'                     ,right_curly_bracket ,apl_underscore     ,WCH_NONE          ,Greek_PHI           ,WCH_NONE      ,WCH_NONE      },
+  {'O'           ,CAPLOK | KANALOK   ,'o'        ,'O'                     ,asterisk            ,apl_nabla          ,WCH_NONE          ,Greek_GAMMA         ,WCH_NONE      ,WCH_NONE      },
+  {'S'           ,CAPLOK | KANALOK   ,'s'        ,'S'                     ,questionmark        ,apl_delta          ,WCH_NONE          ,Greek_PSI           ,WCH_NONE      ,WCH_NONE      },
+  {'N'           ,CAPLOK | KANALOK   ,'n'        ,'N'                     ,left_parenthesis    ,apl_circ_small     ,apl_oeach         ,Greek_THETA        ,WCH_NONE      ,infoseparator1},
+  {'R'           ,CAPLOK | KANALOK   ,'r'        ,'R'                     ,right_parenthesis   ,apl_apo            ,WCH_NONE          ,multiply           ,WCH_NONE      ,WCH_NONE      },
+  {'T'           ,CAPLOK | KANALOK   ,'t'        ,'T'                     ,minus               ,apl_quad           ,apl_thinquad      ,Greek_LAMDA        ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Pfeil hoch sein (AHK?)
+  {'D'           ,CAPLOK | KANALOK   ,'d'        ,'D'                     ,colon               ,apl_exec           ,apl_match         ,intersection        ,WCH_NONE      ,WCH_NONE      }, //Kana: '\t' vom AHK bernommen
+  {'Y'           ,CAPLOK | KANALOK   ,'y'        ,'Y'                     ,at                  ,apl_format         ,apl_notmatch      ,alefsymbol           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Einfgen sein (AHK?)
   {VK_OEM_2      ,CAPLOK | KANALOK   ,numbersign ,apostrophe              ,WCH_NONE            ,apl_stop           ,apl_tlie          ,alefsymbol           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Einfgen sein (AHK?)
 
   // Zeile 4
   {VK_OEM_102    ,CAPLOK | KANALOK   ,less       ,greater                 ,WCH_NONE            ,WCH_NONE           ,WCH_NONE          ,union               ,WCH_NONE      ,WCH_NONE      }, // ungenutzt; <LSGT> ist in kbdneoapl.h als KANA-Levelschalter gemappt
-  {'Y'           ,CAPLOK | KANALOK   ,udiaeresis ,Udiaeresis              ,numbersign          ,apl_subset         ,apl_subseteq      ,nabla              ,infoseparator4      ,WCH_NONE      },
-  {'X'           ,CAPLOK | KANALOK   ,odiaeresis ,Odiaeresis              ,dollar              ,apl_superset       ,apl_superseteq    ,Greek_XI           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Seite hoch sein (AHK?)
-  {'C'           ,CAPLOK | KANALOK   ,adiaeresis ,Adiaeresis              ,vertical_line       ,apl_section        ,WCH_NONE          ,doublestruck_c     ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Entfernen sein (AHK?)
-  {'V'           ,CAPLOK | KANALOK   ,'p'        ,'P'                     ,tilde               ,apl_union          ,WCH_NONE          ,radical            ,WCH_NONE      ,WCH_NONE      }, //Kana: '\b' vom AHK bernommen
-  {'B'           ,CAPLOK | KANALOK   ,'z'        ,'Z'                     ,grave               ,apl_tdown          ,WCH_NONE          ,doublearrowleft     ,WCH_NONE      ,WCH_NONE      },
-  {'N'           ,CAPLOK | KANALOK   ,'b'        ,'B'                     ,plus                ,apl_t              ,WCH_NONE          ,doublestruck_n      ,WCH_NONE      ,WCH_NONE      },
+  {VK_OEM_5      ,CAPLOK | KANALOK   ,udiaeresis ,Udiaeresis              ,numbersign          ,apl_subset         ,apl_subseteq      ,nabla              ,infoseparator4      ,WCH_NONE      },
+  {VK_OEM_6      ,CAPLOK | KANALOK   ,odiaeresis ,Odiaeresis              ,dollar              ,apl_superset       ,apl_superseteq    ,Greek_XI           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Seite hoch sein (AHK?)
+  {VK_OEM_7      ,CAPLOK | KANALOK   ,adiaeresis ,Adiaeresis              ,vertical_line       ,apl_section        ,WCH_NONE          ,doublestruck_c     ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Entfernen sein (AHK?)
+  {'P'           ,CAPLOK | KANALOK   ,'p'        ,'P'                     ,tilde               ,apl_union          ,WCH_NONE          ,radical            ,WCH_NONE      ,WCH_NONE      }, //Kana: '\b' vom AHK bernommen
+  {'Z'           ,CAPLOK | KANALOK   ,'z'        ,'Z'                     ,grave               ,apl_tdown          ,WCH_NONE          ,doublearrowleft     ,WCH_NONE      ,WCH_NONE      },
+  {'B'           ,CAPLOK | KANALOK   ,'b'        ,'B'                     ,plus                ,apl_t              ,WCH_NONE          ,doublestruck_n      ,WCH_NONE      ,WCH_NONE      },
   {'M'           ,CAPLOK | KANALOK   ,'m'        ,'M'                     ,percent             ,apl_bar            ,WCH_NONE          ,ifonlyif            ,WCH_NONE      ,WCH_NONE      },
   {VK_OEM_COMMA  ,KANALOK            ,comma      ,endash                  ,double_quotes       ,apl_comment        ,apl_commadash     ,implies             ,WCH_NONE      ,WCH_NONE      },
   {VK_OEM_PERIOD ,KANALOK            ,period     ,enfilledcircbullet      ,apostrophe          ,apl_filterrow      ,apl_nablascore    ,arrowfrombarright   ,WCH_NONE      ,WCH_NONE      },
-  {VK_OEM_MINUS  ,CAPLOK | KANALOK   ,'j'        ,'J'                     ,semicolon         ,apl_concatrow      ,apl_variant       ,arrowfrombarright ,WCH_NONE      ,WCH_NONE      },
+  {'J'           ,CAPLOK | KANALOK   ,'j'        ,'J'                     ,semicolon           ,apl_concatrow      ,apl_variant       ,arrowfrombarright ,WCH_NONE      ,WCH_NONE      },
 
   // Sondertasten
   {VK_TAB        ,0                  ,_tab       ,_tab                    ,WCH_DEAD            ,_tab               ,_tab              ,_tab                ,WCH_NONE      ,WCH_NONE      },
