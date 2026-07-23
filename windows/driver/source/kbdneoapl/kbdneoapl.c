@@ -86,17 +86,17 @@ static ALLOC_SECTION_LDATA VK_TO_WCHARS8 aVkToWch[] = {
   {VK_OEM_2      ,CAPLOK | KANALOK   ,numbersign ,apostrophe              ,WCH_NONE            ,apl_stop           ,apl_tlie          ,alefsymbol           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Einfgen sein (AHK?)
 
   // Zeile 4
-  {VK_OEM_102    ,CAPLOK | KANALOK   ,udiaeresis ,Udiaeresis              ,WCH_NONE            ,WCH_NONE           ,WCH_NONE          ,union               ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Esc sein (AHK?)
-  {'Y'           ,CAPLOK | KANALOK   ,odiaeresis ,Odiaeresis              ,numbersign          ,apl_subset         ,apl_subseteq      ,nabla              ,infoseparator4      ,WCH_NONE      },
-  {'X'           ,CAPLOK | KANALOK   ,adiaeresis ,Adiaeresis              ,dollar              ,apl_superset       ,apl_superseteq    ,Greek_XI           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Seite hoch sein (AHK?)
-  {'C'           ,CAPLOK | KANALOK   ,'p'        ,'P'                     ,vertical_line       ,apl_section        ,WCH_NONE          ,doublestruck_c     ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Entfernen sein (AHK?)
-  {'V'           ,CAPLOK | KANALOK   ,'z'        ,'Z'                     ,tilde               ,apl_union          ,WCH_NONE          ,radical            ,WCH_NONE      ,WCH_NONE      }, //Kana: '\b' vom AHK bernommen
-  {'B'           ,CAPLOK | KANALOK   ,'b'        ,'B'                     ,grave               ,apl_tdown          ,WCH_NONE          ,doublearrowleft     ,WCH_NONE      ,WCH_NONE      },
-  {'N'           ,CAPLOK | KANALOK   ,'m'        ,'M'                     ,plus                ,apl_t              ,WCH_NONE          ,doublestruck_n      ,WCH_NONE      ,WCH_NONE      },
-  {'M'           ,KANALOK            ,comma      ,endash                  ,percent             ,apl_bar            ,WCH_NONE          ,ifonlyif            ,WCH_NONE      ,WCH_NONE      },
-  {VK_OEM_COMMA  ,KANALOK            ,period     ,enfilledcircbullet      ,double_quotes       ,apl_comment        ,apl_commadash     ,implies             ,WCH_NONE      ,WCH_NONE      },
-  {VK_OEM_PERIOD ,CAPLOK | KANALOK   ,'j'        ,'J'                     ,apostrophe          ,apl_filterrow      ,apl_nablascore    ,arrowfrombarright   ,WCH_NONE      ,WCH_NONE      },
-  {VK_OEM_MINUS  ,KANALOK            ,minus      ,underscore              ,apostrophe          ,apl_concatrow      ,apl_variant       ,arrowfrombarright ,WCH_NONE      ,WCH_NONE      },
+  {VK_OEM_102    ,CAPLOK | KANALOK   ,less       ,greater                 ,WCH_NONE            ,WCH_NONE           ,WCH_NONE          ,union               ,WCH_NONE      ,WCH_NONE      }, // ungenutzt; <LSGT> ist in kbdneoapl.h als KANA-Levelschalter gemappt
+  {'Y'           ,CAPLOK | KANALOK   ,udiaeresis ,Udiaeresis              ,numbersign          ,apl_subset         ,apl_subseteq      ,nabla              ,infoseparator4      ,WCH_NONE      },
+  {'X'           ,CAPLOK | KANALOK   ,odiaeresis ,Odiaeresis              ,dollar              ,apl_superset       ,apl_superseteq    ,Greek_XI           ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Seite hoch sein (AHK?)
+  {'C'           ,CAPLOK | KANALOK   ,adiaeresis ,Adiaeresis              ,vertical_line       ,apl_section        ,WCH_NONE          ,doublestruck_c     ,WCH_NONE      ,WCH_NONE      }, //WCH_NONE sollte Entfernen sein (AHK?)
+  {'V'           ,CAPLOK | KANALOK   ,'p'        ,'P'                     ,tilde               ,apl_union          ,WCH_NONE          ,radical            ,WCH_NONE      ,WCH_NONE      }, //Kana: '\b' vom AHK bernommen
+  {'B'           ,CAPLOK | KANALOK   ,'z'        ,'Z'                     ,grave               ,apl_tdown          ,WCH_NONE          ,doublearrowleft     ,WCH_NONE      ,WCH_NONE      },
+  {'N'           ,CAPLOK | KANALOK   ,'b'        ,'B'                     ,plus                ,apl_t              ,WCH_NONE          ,doublestruck_n      ,WCH_NONE      ,WCH_NONE      },
+  {'M'           ,CAPLOK | KANALOK   ,'m'        ,'M'                     ,percent             ,apl_bar            ,WCH_NONE          ,ifonlyif            ,WCH_NONE      ,WCH_NONE      },
+  {VK_OEM_COMMA  ,KANALOK            ,comma      ,endash                  ,double_quotes       ,apl_comment        ,apl_commadash     ,implies             ,WCH_NONE      ,WCH_NONE      },
+  {VK_OEM_PERIOD ,KANALOK            ,period     ,enfilledcircbullet      ,apostrophe          ,apl_filterrow      ,apl_nablascore    ,arrowfrombarright   ,WCH_NONE      ,WCH_NONE      },
+  {VK_OEM_MINUS  ,CAPLOK | KANALOK   ,'j'        ,'J'                     ,semicolon         ,apl_concatrow      ,apl_variant       ,arrowfrombarright ,WCH_NONE      ,WCH_NONE      },
 
   // Sondertasten
   {VK_TAB        ,0                  ,_tab       ,_tab                    ,WCH_DEAD            ,_tab               ,_tab              ,_tab                ,WCH_NONE      ,WCH_NONE      },

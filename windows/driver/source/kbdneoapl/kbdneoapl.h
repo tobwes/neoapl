@@ -161,11 +161,11 @@
 #undef T28
 #define T28 VK_OEM_7
 #undef T2B
-#define T2B VK_OEM_2
+#define T2B VK_KANJI
 #undef T2A
 #define T2A VK_LSHIFT
 #undef T56
-#define T56 VK_OEM_102
+#define T56 VK_OEM_NEC_EQUAL
 #undef T2C
 #define T2C 'Y'
 #undef T2D

@@ -7,6 +7,11 @@ Windows Registry Editor Version 5.00
 ; Modified for neoapl on 2026-07-22 by Tobias Wessels (wessels.tobias@arcor.de).
 ; License: GPL-3.0-or-later, see LICENSE in the repository root.
 
+[-HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\bd000407]
+
+[-HKEY_LOCAL_MACHINE\SYSTEM\ControlSet001\Control\Keyboard Layouts\bd000407]
+
+[-HKEY_LOCAL_MACHINE\SYSTEM\ControlSet002\Control\Keyboard Layouts\bd000407]
 
 [-HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\bc000408]
 
